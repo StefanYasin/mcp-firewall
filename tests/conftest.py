@@ -51,7 +51,7 @@ class GatewaySession:
         command += list(extra_args)
         command += [
             "--server",
-            server_command or "%s %s" % (sys.executable, FAKE_SERVER),
+            server_command or "\"%s\" \"%s\"" % (sys.executable, FAKE_SERVER),
         ]
 
         env = os.environ.copy()
