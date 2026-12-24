@@ -31,4 +31,7 @@ jobs:
       - name: Test
         run: python -m pytest -q
       - name: Policy check
-        run: python -m mcp_firewall --config policy.example.yml --check
+        run: |
+          python -m mcp_firewall --config policy.example.yml --check
+          python -m mcp_firewall --config policies/generic-readonly.yml --check
+          python -m mcp_firewall --config policies/tia-portal-readonly.yml --check

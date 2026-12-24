@@ -1,0 +1,66 @@
+# Read-only policy for the TIA Portal Openness MCP server.
+# Server: https://github.com/bulaofen0036-coder/TIA_Portal_Openness_MCP
+# Its tool list, at the time of writing, is 239 tools covering project creation,
+# PLC and HMI code generation, compile, and DownloadToPlc. An agent reviewing
+# an existing project needs the read side of that list and none of the write side.
+#
+# Run it with:
+#   mcp-firewall --config policies/tia-portal-readonly.yml --name tia-portal \
+#                --server "C:/path/to/TiaMcpServer.exe"
+version: 1
+default: deny
+
+servers:
+  tia-portal:
+    tools:
+      allow:
+        - "Get*"
+        - "Describe*"
+        - "List*"
+        - "FindTools"
+        - "SearchHardwareCatalog"
+        - "TraceTagCause"
+        - "AttachToOpenProject"
+        - "OpenProject"
+        - "CloseProject"
+        - "Doctor"
+      # deny wins over allow, so these stay blocked even if allow is widened.
+      deny:
+        - DownloadToPlc
+        - SetWatchTableModifyValue
+        - GoOnline
+        - "Set*"
+        - "Create*"
+        - "Delete*"
+        - "Import*"
+        - "Save*"
+        - "Write*"
+        - "Ensure*"
+        - "Invoke*"
+        - "Apply*"
+        - "Build*"
+        - "Compose*"
+        - "Generate*"
+        - "Scaffold*"
+        - "Seed*"
+        - "Rename*"
+        - "Move*"
+        - "Plug*"
+        - "Add*"
+        - "Clear*"
+        - "Archive*"
+        - "Sync*"
+        - "Repair*"
+        - "Connect*"
+        - "AttachDevice*"
+        - "Bind*"
+        - "Rebuild*"
+        - "Export*"
+        - "Import*"
+    rate_limit:
+      calls: 60
+      per_seconds: 60
+
+audit:
+  path: ./audit-tia.jsonl
+  include_arguments: true
