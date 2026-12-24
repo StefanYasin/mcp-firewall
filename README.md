@@ -107,6 +107,19 @@ Only calls that pass the allow and deny rules count against the limit. A limited
 
 The parser handles nested mappings, block sequences, flow sequences and mappings, quoted and plain scalars, comments, and `|` or `>` block scalars. It does not handle anchors, aliases, tags, or multiple documents, and it fails loudly if it meets one.
 
+## Policy examples
+
+`policies/` holds two starting points.
+
+- [`policies/generic-readonly.yml`](policies/generic-readonly.yml): allow the common read prefixes (`read_`, `list_`, `get_`, `search_`, `describe_`, `show_`, `status_`, `query_`, `fetch_`, `find_`), deny the mutating and exec prefixes, 120 calls per minute. A baseline for a server whose tool list you have not read.
+- [`policies/tia-portal-readonly.yml`](policies/tia-portal-readonly.yml): for the [TIA Portal Openness MCP server](https://github.com/bulaofen0036-coder/TIA_Portal_Openness_MCP), 239 tools including project creation, PLC and HMI code generation and `DownloadToPlc`. Allows the read side only and denies the download, online and watch-table write tools. The deny list is written so it still holds if `allow` is widened to `*`.
+
+Check any policy before you use it:
+
+```bash
+python -m mcp_firewall --config policies/tia-portal-readonly.yml --check
+```
+
 ## CLI
 
 ```

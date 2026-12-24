@@ -1,0 +1,42 @@
+# Baseline read-only policy for an MCP server whose tool list you have not read yet.
+# Allow by name prefix, deny by name prefix, keep a record of every call.
+# Copy next to your client config and adjust the prefixes to the server's real verbs.
+version: 1
+default: deny
+
+defaults:
+  tools:
+    allow:
+      - "read_*"
+      - "list_*"
+      - "get_*"
+      - "search_*"
+      - "describe_*"
+      - "show_*"
+      - "status_*"
+      - "query_*"
+      - "fetch_*"
+      - "find_*"
+    deny:
+      - "write_*"
+      - "delete_*"
+      - "remove_*"
+      - "update_*"
+      - "create_*"
+      - "insert_*"
+      - "patch_*"
+      - "move_*"
+      - "rename_*"
+      - "exec_*"
+      - "run_*"
+      - "shell*"
+      - "eval*"
+      - "put_*"
+      - "post_*"
+  rate_limit:
+    calls: 120
+    per_seconds: 60
+
+audit:
+  path: ./audit-readonly.jsonl
+  include_arguments: true
